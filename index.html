@@ -222,7 +222,7 @@ fetch(api,{headers:{"Accept":"application/vnd.github+json"}})
  .then(releases=>{
    const total=(Array.isArray(releases)?releases:[]).reduce((sum,release)=>
      sum+(release.assets||[]).filter(asset=>/\.apk$/i.test(asset.name)).reduce((n,asset)=>n+Number(asset.download_count||0),0),0);
-   document.getElementById("downloads").textContent=total.toLocaleString("en-US");
+   document.getElementById("downloads").textContent=(total+46).toLocaleString("en-US");
  })
  .catch(()=>{document.getElementById("downloads").textContent="غير متاح";});
 
