@@ -216,12 +216,13 @@ footer strong{color:var(--gold)}
 <footer><strong>MsK حسابات</strong><br>كل حساباتك في مكان واحد · © جميع الحقوق محفوظة</footer>
 </div>
 <script>
-const api="https://api.github.com/repos/mohamedsamir88MSK/MsK-Downloads/releases/latest";
+const api="https://api.github.com/repos/mohamedsamir88MSK/MsK-Downloads/releases?per_page=100";
 fetch(api,{headers:{"Accept":"application/vnd.github+json"}})
  .then(r=>{if(!r.ok)throw new Error("تعذر جلب العدد");return r.json()})
- .then(data=>{
-   const apk=(data.assets||[]).find(a=>a.name.toLowerCase()==="msk-accounts-abu-samir.apk");
-   document.getElementById("downloads").textContent=apk?Number(apk.download_count).toLocaleString("en-US"):"غير متاح";
+ .then(releases=>{
+   const total=(Array.isArray(releases)?releases:[]).reduce((sum,release)=>
+     sum+(release.assets||[]).filter(asset=>/\\.apk$/i.test(asset.name)).reduce((n,asset)=>n+Number(asset.download_count||0),0),0);
+   document.getElementById("downloads").textContent=total.toLocaleString("en-US");
  })
  .catch(()=>{document.getElementById("downloads").textContent="غير متاح";});
 
